@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<style>
+body { font-family: Arial; background:#fafafa; padding:30px; }
+input, select { width:350px; padding:10px; margin:10px 0; }
+button { padding:10px 20px; background:#ff69b4; border:none; color:white; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+
+<body>
+
+<h2>Checkout</h2>
+
+<label>Nama Lengkap:</label><br>
+<input id="nama"><br>
+
+<label>Alamat Lengkap:</label><br>
+<input id="alamat"><br>
+
+<label>Nomor Telepon:</label><br>
+<input id="telp"><br>
+
+<label>Metode Pembayaran:</label><br>
+<select id="pembayaran">
+    <option value="Transfer Bank">Transfer Bank</option>
+    <option value="COD">COD</option>
+    <option value="E-Wallet">E-Wallet (Dana/OVO/Gopay)</option>
+</select><br><br>
+
+<button onclick="finish()">Selesaikan Pesanan</button>
+
+<script>
+// HANYA ANGKA UNTUK NOMOR TELEPON
+document.getElementById("telp").addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, "");
+});
+
+// PROSES CHECKOUT
+function finish(){
+    let nama = document.getElementById("nama").value;
+    let alamat = document.getElementById("alamat").value;
+    let telp = document.getElementById("telp").value;
+    let bayar = document.getElementById("pembayaran").value;
+
+    if(nama==="" || alamat==="" || telp===""){
+        alert("Semua form harus diisi!");
+        return;
+    }
+
+    // KOSONGKAN KERANJANG
+    localStorage.removeItem("cart");
+
+    // PINDAH KE HALAMAN FINISH
+    window.location.href = "finish.html";
+}
+</script>
+
+
+</script>
+
+</body>
+</html>

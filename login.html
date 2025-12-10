@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login - Skincare Shop</title>
+<style>
+body { font-family: Arial; background:#f7f7f7; padding:50px; text-align:center; }
+input, button { padding:10px; width:250px; margin:10px; }
+button { background:#ff69b4; color:white; border:none; cursor:pointer; border-radius:5px; }
+button:hover { opacity:0.8; }
+</style>
+</head>
+<body>
+
+<h2>Login Pengguna</h2>
+
+<input id="hyemnina" type="text" placeholder="Username"><br>
+<input id="nanina20" type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+function login(){
+    let u = document.getElementById("hyemnina").value;
+    let p = document.getElementById("nanina20").value;
+
+    if(u === "hyemnina" && p === "nanina20"){
+        window.location.href = "produk.html";
+    } else {
+        alert("Username atau password salah!");
+    }
+}
+</script>
+</body>
+</html>

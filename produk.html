@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pilih Produk Skincare</title>
+<style>
+body { font-family: Arial; background:#fafafa; padding:20px; }
+.card { width:230px; background:white; padding:15px; border-radius:10px; box-shadow:0 0 5px #aaa; float:left; margin:10px; }
+.card img { width:200px; border-radius:10px; }
+.btn { background:#ff69b4; color:white; padding:8px 12px; border:none; cursor:pointer; border-radius:6px; }
+.select-box { padding:10px; width:250px; }
+</style>
+</head>
+
+<body>
+
+<h2>Pilih Jenis Skincare</h2>
+<div style="text-align:right; margin-bottom:20px;">
+    <a href="keranjang.html" style="text-decoration:none; font-size:20px;">
+        🛒 <span id="cartBadge" style="background:red; color:white; padding:3px 8px; border-radius:50%;">0</span>
+    </a>
+</div>
+
+<select id="kategori" class="select-box" onchange="filterCategory()">
+    <option value="all">-- Semua Produk --</option>
+    <option value="facialwash">Facial Wash</option>
+    <option value="toner">Toner</option>
+    <option value="essence">Essence</option>
+    <option value="serum">Serum</option>
+    <option value="moisturizer">Moisturizer</option>
+    <option value="sunscreen">Sunscreen</option>
+</select>
+
+<div id="produkContainer"></div>
+
+
+<script>
+// daftar produk
+const produk = [
+    {nama:"Facial Wash Lembut", harga:30000, kategori:"facialwash", img:"https://i.imgur.com/ewBfA1P.jpeg"},
+    {nama:"Toner Hydrating", harga:50000, kategori:"toner", img:"https://i.imgur.com/eJqI1v3.jpeg"},
+    {nama:"Essence Glow", harga:65000, kategori:"essence", img:"https://i.imgur.com/YgPjB48.jpeg"},
+    {nama:"Serum Ceramide", harga:80000, kategori:"serum", img:"https://i.imgur.com/kplM1w1.jpeg"},
+    {nama:"Moisturizer Cream", harga:70000, kategori:"moisturizer", img:"https://i.imgur.com/vLoB8e9.jpeg"},
+    {nama:"Sunscreen SPF 50", harga:55000, kategori:"sunscreen", img:"https://i.imgur.com/odQ9vBl.jpeg"},
+];
+
+function loadBadge(){
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    document.getElementById("cartBadge").innerText = cart.length;
+}
+
+function loadProduk(list){
+    let box = document.getElementById("produkContainer");
+    box.innerHTML = "";
+    list.forEach(p=>{
+        box.innerHTML += `
+            <div class="card">
+                <img src="${p.img}">
+                <h3>${p.nama}</h3>
+                <p>Rp ${p.harga.toLocaleString()}</p>
+                <button class="btn" onclick="addToCart('${p.nama}', ${p.harga})">Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+loadProduk(produk);
+loadBadge();
+
+function filterCategory(){
+    let k = document.getElementById("kategori").value;
+    if(k === "all") loadProduk(produk);
+    else loadProduk(produk.filter(p=>p.kategori === k));
+}
+
+// simpan ke keranjang
+function addToCart(n, h){
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    cart.push({name:n, price:h});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    
+    loadBadge(); // perbarui notifikasi keranjang
+
+    alert("Ditambahkan ke keranjang!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Order Selesai</title>
+<style>
+body { font-family: Arial; text-align:center; padding:50px; background:#f8f8f8; }
+h1 { color:green; }
+</style>
+</head>
+
+<body>
+<script>
+// Hapus keranjang jika masih ada
+localStorage.removeItem("cart");
+
+// Setelah 2 detik otomatis kembali ke halaman utama (produk.html)
+setTimeout(function(){
+    window.location.href = "produk.html";
+}, 2000);
+</script>
+
+<h1>THANK YOU FOR YOUR ORDER!</h1>
+<h3>Pesanan Anda berhasil diproses.</h3>
+
+<script>
+localStorage.removeItem("cart");
+</script>
+
+
+</body>
+</html>
